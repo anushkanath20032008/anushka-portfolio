@@ -464,6 +464,31 @@ export const SNAPSHOT: Content = {
         images: [{ src: 'img/ted-talk.webp', alt: 'Anushka speaking to her class in front of a projector screen', caption: 'Mid-talk, about 90 seconds in total', pos: '40% 35%' }],
       },
     },
+    {
+      id: 'akashvani',
+      folder: 'extra-curricular',
+      slug: 'akashvani-voice-ai-hackathon',
+      title: 'Akashvani.ai voice AI hackathon',
+      org: "AI & Analytics Wing, Masters' Union",
+      period: "Dec'26",
+      location: 'Gurgaon',
+      kind: 'event',
+      sort: 5,
+      body: {
+        summary:
+          "An inter-college voice AI workshop and hackathon run by the AI & Analytics Wing at Masters' Union on 18 Dec 2026. The brief: \"Everyone wants a Jarvis. Build yours.\" Teams had one day to ship a working voice agent, and AI and human judges scored it on real calls.",
+        result: '30 teams built and launched voice agents. The winning team took home ₹10,000.',
+        metrics: ['30 teams', 'Inter-college', 'One day to ship'],
+        tags: ['voice AI', 'hackathon', 'event'],
+        images: [
+          { src: 'img/akashvani/podium.webp', alt: 'Anushka at the podium beside the speaker, with the hackathon countdown timer on the screen behind them', caption: 'On stage with the clock running' },
+          { src: 'img/akashvani/room.webp', alt: 'A full lecture hall of students working on laptops during the hackathon', caption: 'A full room of builders' },
+          { src: 'img/akashvani/with-speaker.webp', alt: 'Anushka talking to the room, standing beside the seated speaker', caption: 'With the speaker' },
+          { src: 'img/akashvani/winners.webp', alt: 'Anushka with the winning team and judges, holding the ₹10,000 winner cheque', caption: 'The winning team and their ₹10,000 cheque' },
+          { src: 'img/akashvani/thank-you.webp', alt: "Anushka with the speaker and a colleague, holding a Masters' Union gift bag", caption: 'Thanking the speaker' },
+        ],
+      },
+    },
 
     // ---- Interests: art & craft
     {
