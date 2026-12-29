@@ -292,6 +292,14 @@ export const SNAPSHOT: Content = {
         result: 'More than ₹1 lakh in sales, at 29-40% weekly gross margins.',
         metrics: ['₹1L+ in sales', '29-40% weekly gross margin', '₹12K+ closed personally'],
         tags: ['e-commerce', 'pivot', 'brand & creatives', 'sourcing'],
+        images: [
+          { src: 'img/shopkar/stall-night.webp', alt: 'Anushka and two teammates behind the ShopKar stall at night, with jewellery, lanyards and ceramics on the table', caption: 'Setting up our stall' },
+          { src: 'img/shopkar/mela-team.webp', alt: 'Anushka with her team and the college founder at the dropshipping mela', caption: 'At the college dropshipping mela, with our founder' },
+          { src: 'img/shopkar/poster.webp', alt: 'ShopKar "Coming soon" poster with the tagline Jewels that speak you', caption: 'One of our posters' },
+          { src: 'img/shopkar/selling-table.webp', alt: 'Anushka and two teammates at a table of jewellery with a payment QR code', caption: 'Selling on campus' },
+          { src: 'img/shopkar/lanyard.webp', alt: 'Anushka with a customer after selling a phone lanyard', caption: 'Selling a phone lanyard', pos: '50% 40%' },
+          { src: 'img/shopkar/bracelet.webp', alt: 'Anushka with a customer after selling a bracelet', caption: 'Selling a bracelet', pos: '50% 30%' },
+        ],
       },
     },
     {
