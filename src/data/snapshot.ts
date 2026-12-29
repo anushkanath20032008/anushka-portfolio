@@ -470,6 +470,7 @@ export const SNAPSHOT: Content = {
       slug: 'akashvani-voice-ai-hackathon',
       title: 'Akashvani.ai voice AI hackathon',
       org: "AI & Analytics Wing, Masters' Union",
+      role: "Led the event as VP, standing in for the president",
       period: "Dec'26",
       location: 'Gurgaon',
       kind: 'event',
