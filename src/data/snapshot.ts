@@ -418,6 +418,24 @@ export const SNAPSHOT: Content = {
         ],
       },
     },
+    {
+      id: 'class-talk',
+      folder: 'extra-curricular',
+      slug: 'ted-style-talk',
+      title: 'TED-style talk in class',
+      org: "Masters' Union",
+      period: "Jul'26",
+      location: 'Gurgaon',
+      kind: 'talk',
+      sort: 4,
+      body: {
+        summary:
+          "A 1.5-minute unscripted talk in class, early in my time at Masters' Union. Our professor is a TED speaker and encouraged us to try it: no topic, no notes, just walk up and say something.",
+        result: "I spoke about my road to Masters' Union. It was scary and intimidating, and I went up and did it anyway.",
+        tags: ['public speaking'],
+        images: [{ src: 'img/ted-talk.webp', alt: 'Anushka speaking to her class in front of a projector screen', caption: 'Mid-talk, about 90 seconds in total', pos: '40% 35%' }],
+      },
+    },
 
     // ---- Interests: art & craft
     {
