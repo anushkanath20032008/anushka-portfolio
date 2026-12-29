@@ -325,6 +325,34 @@ export const SNAPSHOT: Content = {
         tags: ['customer research', 'pivot', 'unit costing', 'in progress'],
       },
     },
+    {
+      id: 'one8-heatproof',
+      folder: 'academic-projects',
+      slug: 'one8-heatproof',
+      title: 'one8 HEATPROOF',
+      org: "one8 One Day Challenge, Team Underdogs, Masters' Union",
+      role: 'Led consumer research & segmentation',
+      period: "Dec'26",
+      location: 'Gurgaon',
+      kind: 'project',
+      sort: 4,
+      body: {
+        summary:
+          "A one-day brand challenge for one8. Our team pitched HEATPROOF, a gym-to-desk tee rated for heat (H35, H40, H45), so there is no visible sweat between a 7 am workout and a 10 am meeting. \"Heat doesn't get a vote.\"",
+        gap: "60% of people are embarrassed by sweat marks, and 1 in 3 workers skip workday exercise to avoid looking sweaty. Yet none of one8's 221 apparel pieces made a claim about heat.",
+        system:
+          "I led the consumer research and segmentation. I built an evidence wall from 29 public posts, scored five need-based segments and picked \"workday movers\": people who train before work and go straight to the office. Then I sized the market, from 230M gym members worldwide to 12.3M in India and about 0.87M who train and work in tech. The team built the rest on that: positioning (parity on wicking, difference on proof), lab and city wear tests, a creator and office-league launch, and a ₹2,499 price that keeps GST at 5%.",
+        result: 'Shortlisted in the top 8 of 54 teams. We did not place in the final ranking.',
+        metrics: ['Top 8 of 54 teams', '5 need-based segments scored', '29-post evidence wall'],
+        tags: ['consumer research', 'segmentation', 'market sizing', 'brand strategy'],
+        images: [
+          { src: 'img/one8/presenting-targeting.webp', alt: 'Anushka presenting the category choice and targeting slide, with market sizing from 230M gym members down to 26K buyers', caption: 'Presenting who we target first, and how big that market is' },
+          { src: 'img/one8/presenting-proposition.webp', alt: 'Anushka presenting the HEATPROOF core proposition slide with the H35, H40 and H45 ratings', caption: 'The proposition: rated, not claimed' },
+          { src: 'img/one8/team-qa.webp', alt: 'Anushka answering a question on stage beside her three Team Underdogs teammates', caption: 'Team Underdogs taking questions' },
+          { src: 'img/one8/finalists.webp', alt: 'Group photo of participants and judges on stage at the one8 One Day Challenge', caption: 'Everyone on stage at the end of the day, 7 Dec 2026' },
+        ],
+      },
+    },
 
     // ---- Achievements
     {
