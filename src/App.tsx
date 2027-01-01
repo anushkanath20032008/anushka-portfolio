@@ -7,6 +7,7 @@ import { MobileHome } from './desktop/MobileHome';
 import { LockScreen } from './desktop/LockScreen';
 import { FolderWindow } from './desktop/FolderWindow';
 import { NowWindow } from './desktop/NowWindow';
+import { CvWindow } from './desktop/CvWindow';
 import { SkimPage } from './pages/SkimPage';
 import { clearUnlocked, readUnlocked, useIsDesktop, writeUnlocked } from './desktop/hooks';
 import { PaintDefs } from './desktop/Paint';
@@ -59,6 +60,7 @@ export default function App() {
             <Route path="f/:folder" element={<FolderWindow />} />
             <Route path="f/:folder/:entry" element={<FolderWindow />} />
             <Route path="now/:id" element={<NowWindow />} />
+            <Route path="cv" element={<CvWindow />} />
             <Route path="*" element={null} />
           </Route>
         </Routes>

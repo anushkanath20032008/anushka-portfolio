@@ -6,6 +6,7 @@ import { Dock } from './Dock';
 import { useClock } from './hooks';
 import { ThemedWallpaper } from './wallpaper';
 import { Personalise } from './Personalise';
+import { CvFileIcon } from './CvWindow';
 
 /** Phone-style home screen: same folders, three per row, dock pinned to the bottom. */
 export const MobileHome: React.FC = () => {
@@ -37,6 +38,9 @@ export const MobileHome: React.FC = () => {
               <FolderIcon iconKey={f.iconKey} label={f.label} size={70} onOpen={() => nav(`/f/${f.slug}`)} />
             </div>
           ))}
+          <div className="flex justify-center">
+            <CvFileIcon size={70} onOpen={() => nav('/cv')} />
+          </div>
         </div>
 
         <div className="mt-5 space-y-3">

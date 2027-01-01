@@ -1,7 +1,8 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
 import { motion } from 'motion/react';
-import { FileText, Hammer, GraduationCap, Mail, Sparkles, Zap } from 'lucide-react';
+import { BOOKING_URL } from '../lib/links';
+import { CalendarClock, FileText, Hammer, GraduationCap, Mail, Sparkles, Zap } from 'lucide-react';
 import { useContent } from '../lib/content';
 import type { NowItem } from '../types';
 
@@ -38,7 +39,7 @@ const DockItem: React.FC<{
     </motion.span>
   );
   const cls = 'rounded-xl p-1 outline-none';
-  if (href) return <a href={href} aria-label={label} className={cls}>{inner}</a>;
+  if (href) return <a href={href} aria-label={label} className={cls} {...(href.startsWith('http') ? { target: '_blank', rel: 'noopener noreferrer' } : {})}>{inner}</a>;
   return <Link to={to ?? '/'} aria-label={label} className={cls}>{inner}</Link>;
 };
 
@@ -64,7 +65,8 @@ export const Dock: React.FC<{ mobile?: boolean }> = ({ mobile }) => {
       ))}
       <span className="mb-4 h-8 w-px bg-[#1F2430]/30" aria-hidden />
       <DockItem to="/skim" label="Skim" tone="#F4A27B" Icon={Zap} />
-      {!mobile && <DockItem to="/skim" label="Resume" tone="#FBD9C6" Icon={FileText} />}
+      <DockItem to="/cv" label="CV" tone="#FBD9C6" Icon={FileText} />
+      <DockItem href={BOOKING_URL} label="Book call" tone="#CDE7DA" Icon={CalendarClock} />
       <DockItem href={`mailto:${content.profile.email}`} label="Mail" tone="#E5E1F5" Icon={Mail} />
     </nav>
   );

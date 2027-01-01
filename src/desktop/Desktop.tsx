@@ -7,6 +7,9 @@ import { useContent } from '../lib/content';
 import { FolderIcon } from './FolderIcon';
 import { Taskbar } from './Taskbar';
 import { LearningCurve } from './LearningCurve';
+import { PaperMe } from './PaperMe';
+import { BOOKING_URL } from '../lib/links';
+import { CvFileIcon } from './CvWindow';
 import { ThemedWallpaper } from './wallpaper';
 import { useMedia, usePrefersReducedMotion } from './hooks';
 import Magnet from '../reactbits/Magnet';
@@ -109,6 +112,11 @@ export const Desktop: React.FC<{ unlocked: boolean; onLock: () => void }> = ({ u
             </Magnet>
           </div>
         ))}
+        <div data-icon>
+          <Magnet padding={40} magnetStrength={5} disabled={reduced}>
+            <CvFileIcon size={iconSize} tilt={TILTS[folders.length % TILTS.length]} onOpen={() => nav('/cv')} />
+          </Magnet>
+        </div>
       </div>
 
       {/* Right column: greeting card, then the "now" notes underneath so they never overlap */}
@@ -126,6 +134,9 @@ export const Desktop: React.FC<{ unlocked: boolean; onLock: () => void }> = ({ u
             <Link to="/f/work-experience" className="rounded-lg border-2 border-[#1F2430] bg-[#FFFBF4] px-3 py-1.5 text-sm font-semibold paper-shadow">
               Open experience
             </Link>
+            <a href={BOOKING_URL} target="_blank" rel="noopener noreferrer" className="rounded-lg border-2 border-[#1F2430] bg-[#CDE7DA] px-3 py-1.5 text-sm font-semibold paper-shadow">
+              Book a 15-min chat
+            </a>
           </div>
         </section>
         <NowNotes className="mt-auto grid grid-cols-3 gap-3" note="min-w-0" />
@@ -133,6 +144,8 @@ export const Desktop: React.FC<{ unlocked: boolean; onLock: () => void }> = ({ u
 
       {/* Between md and lg there is no greeting card, so the notes sit bottom-right on their own */}
       <NowNotes className="absolute bottom-20 right-6 z-10 hidden gap-4 md:flex lg:hidden" note="w-44" />
+
+      <PaperMe unlocked={unlocked} />
 
       <Toast show={unlocked} />
       <Taskbar onLock={onLock} />

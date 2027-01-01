@@ -14,6 +14,7 @@ export const SNAPSHOT: Content = {
     instagram: 'https://www.instagram.com/uhhhnushka_0.o/',
     github: 'https://github.com/anushkanath20032008',
     location: 'Gurgaon / Bengaluru / Kochi, India',
+    resumeUrl: 'cv/Anushka-Nath-CV.pdf',
   },
 
   folders: [
@@ -355,6 +356,35 @@ export const SNAPSHOT: Content = {
     },
 
     // ---- Achievements
+    {
+      id: 'iim-case-comps',
+      folder: 'achievements',
+      slug: 'iim-campus-finals',
+      title: 'Two IIMs, two campus finals',
+      org: 'IIM Jammu · IIM Lucknow',
+      period: '2026',
+      location: 'Jammu · Noida',
+      kind: 'competition',
+      sort: 0,
+      body: {
+        summary: "Selected for the on-campus finals at two IIM competitions. At IIM Jammu's E-Summit Ideation Arena, we pitched SmartPet, a device that lets owners play with their pets even when they're away from home. At IIM Lucknow, we took on Blue Yonder's supply chain case.",
+        result: 'Invited to pitch on campus at both.',
+        metrics: ['2 campus finals', 'SmartPet pitch', 'Blue Yonder supply chain case'],
+        tags: ['case competition', 'pitching', 'strategy'],
+        images: [
+          {
+            src: 'img/casecomps/iimj-pitch.webp',
+            alt: 'Anushka pitching the SmartPet market slide with a teammate at the IIM Jammu E-Summit Ideation Arena',
+            caption: 'Pitching SmartPet at IIM Jammu',
+          },
+          {
+            src: 'img/casecomps/iiml-campus.webp',
+            alt: 'Anushka standing beside the IIM Lucknow Noida Campus sign',
+            caption: 'IIM Lucknow, Noida campus, for the Blue Yonder final',
+          },
+        ],
+      },
+    },
     {
       id: 'german-gold',
       folder: 'achievements',

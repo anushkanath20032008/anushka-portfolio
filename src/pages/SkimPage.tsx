@@ -1,6 +1,8 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
 import { motion } from 'motion/react';
+import { cvHref } from '../desktop/CvWindow';
+import { BOOKING_URL } from '../lib/links';
 import { ArrowLeft, Download, Github, Instagram, Linkedin, Mail } from 'lucide-react';
 import { useContent } from '../lib/content';
 import { LearningCurve } from '../desktop/LearningCurve';
@@ -52,12 +54,22 @@ export const SkimPage: React.FC = () => {
           <Link to="/" className="inline-flex items-center gap-1.5 rounded-lg border-2 border-[#1F2430] bg-[#FFFBF4] px-3 py-1.5 text-sm font-semibold paper-shadow">
             <ArrowLeft size={14} /> Back to desktop
           </Link>
-          <button
-            onClick={() => window.print()}
-            className="inline-flex items-center gap-1.5 rounded-lg border-2 border-[#1F2430] bg-[#E8552F] px-3 py-1.5 text-sm font-semibold text-white paper-shadow"
-          >
-            <Download size={14} /> Save as PDF
-          </button>
+          {cvHref(profile.resumeUrl) ? (
+            <a
+              href={cvHref(profile.resumeUrl)}
+              download="Anushka-Nath-CV.pdf"
+              className="inline-flex items-center gap-1.5 rounded-lg border-2 border-[#1F2430] bg-[#E8552F] px-3 py-1.5 text-sm font-semibold text-white paper-shadow"
+            >
+              <Download size={14} /> Download CV
+            </a>
+          ) : (
+            <button
+              onClick={() => window.print()}
+              className="inline-flex items-center gap-1.5 rounded-lg border-2 border-[#1F2430] bg-[#E8552F] px-3 py-1.5 text-sm font-semibold text-white paper-shadow"
+            >
+              <Download size={14} /> Save as PDF
+            </button>
+          )}
         </nav>
 
         <header className="mt-6">
@@ -72,6 +84,9 @@ export const SkimPage: React.FC = () => {
             </a>
             <a href={profile.linkedin} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1.5 underline underline-offset-2">
               <Linkedin size={14} /> LinkedIn
+            </a>
+            <a href={BOOKING_URL} target="_blank" rel="noopener noreferrer" className="no-print inline-flex items-center gap-1.5 font-semibold underline underline-offset-2">
+              Book a 15-min chat
             </a>
             {profile.instagram && (
               <a href={profile.instagram} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1.5 underline underline-offset-2">

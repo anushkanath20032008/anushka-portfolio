@@ -1,7 +1,8 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
+import { BOOKING_URL } from '../lib/links';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { AnimatePresence, motion } from 'motion/react';
-import { BatteryFull, FileText, GraduationCap, Hammer, Mail, Power, Search, Sparkles, Volume2, Wifi, Zap } from 'lucide-react';
+import { BatteryFull, CalendarClock, FileText, GraduationCap, Hammer, Mail, Power, Search, Sparkles, Volume2, Wifi, Zap } from 'lucide-react';
 import { useContent } from '../lib/content';
 import { useClock } from './hooks';
 import { FolderIcon } from './FolderIcon';
@@ -39,7 +40,7 @@ const TaskItem: React.FC<{
     </motion.span>
   );
   const cls = 'rounded-lg p-1 outline-none';
-  if (href) return <a href={href} aria-label={label} title={label} className={cls}>{inner}</a>;
+  if (href) return <a href={href} aria-label={label} title={label} className={cls} {...(href.startsWith('http') ? { target: '_blank', rel: 'noopener noreferrer' } : {})}>{inner}</a>;
   return <Link to={to ?? '/'} aria-label={label} title={label} className={cls}>{inner}</Link>;
 };
 
@@ -226,7 +227,8 @@ export const Taskbar: React.FC<{ onLock: () => void }> = ({ onLock }) => {
           ))}
           <span className="mx-1 h-6 w-px bg-[#1F2430]/30" aria-hidden />
           <TaskItem to="/skim" label="Skim mode" tone="#F4A27B" Icon={Zap} />
-          <TaskItem to="/skim" label="Resume" tone="#FBD9C6" Icon={FileText} />
+          <TaskItem to="/cv" label="CV" tone="#FBD9C6" Icon={FileText} />
+          <TaskItem href={BOOKING_URL} label="Book a 15-min call" tone="#CDE7DA" Icon={CalendarClock} />
           <TaskItem href={`mailto:${content.profile.email}`} label="Mail" tone="#E5E1F5" Icon={Mail} />
         </div>
 
