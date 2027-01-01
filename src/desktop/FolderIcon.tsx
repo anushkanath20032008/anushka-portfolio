@@ -145,23 +145,28 @@ export const FolderIcon: React.FC<Props> = ({ iconKey, label, tilt = 0, onOpen, 
       whileTap={{ scale: 0.96 }}
     >
       <svg viewBox="0 0 96 84" width={size} height={(size * 84) / 96} aria-hidden="true" className="overflow-visible">
-        {/* back panel with tab */}
-        <path d="M6 20 Q6 12 14 12 H34 L42 20 H84 Q90 20 90 26 V72 Q90 78 84 78 H12 Q6 78 6 72 Z" fill={color} {...stroke} />
-        <path d="M6 20 Q6 12 14 12 H34 L42 20 H84 Q90 20 90 26 V32 H6 Z" fill="#000" opacity="0.08" />
-        {/* peeking object */}
-        <motion.g variants={{ rest: { y: 8 }, hover: { y: -6 } }} transition={{ type: 'spring', stiffness: 260, damping: 16 }}>
-          <Glyph k={iconKey} />
-        </motion.g>
-        {/* front panel */}
-        <motion.path
-          d="M6 36 Q6 30 12 30 H84 Q90 30 90 36 V72 Q90 78 84 78 H12 Q6 78 6 72 Z"
-          fill={color}
-          {...stroke}
-          style={{ transformOrigin: '48px 78px' }}
-          variants={{ rest: { scaleY: 1, skewX: 0 }, hover: { scaleY: 0.9, skewX: -3 } }}
-          transition={{ type: 'spring', stiffness: 260, damping: 18 }}
-        />
-        <path d="M14 70 H40" stroke={INK} strokeWidth="1.5" opacity="0.35" strokeLinecap="round" />
+        {/* Everything runs through the coloured-pencil filter so it matches the pencil-shaded cutout */}
+        <g filter="url(#pencil)">
+          {/* back panel with tab, shaded with pencil hatching */}
+          <path d="M6 20 Q6 12 14 12 H34 L42 20 H84 Q90 20 90 26 V72 Q90 78 84 78 H12 Q6 78 6 72 Z" fill={color} {...stroke} />
+          <path d="M6 20 Q6 12 14 12 H34 L42 20 H84 Q90 20 90 26 V72 Q90 78 84 78 H12 Q6 78 6 72 Z" fill="url(#hatch)" />
+          <path d="M6 20 Q6 12 14 12 H34 L42 20 H84 Q90 20 90 26 V32 H6 Z" fill="#000" opacity="0.1" />
+          {/* peeking object */}
+          <motion.g variants={{ rest: { y: 8 }, hover: { y: -6 } }} transition={{ type: 'spring', stiffness: 260, damping: 16 }}>
+            <Glyph k={iconKey} />
+          </motion.g>
+          {/* front panel: flat colour, then a light hatch and a darker hatch toward the bottom */}
+          <motion.g
+            style={{ transformOrigin: '48px 78px' }}
+            variants={{ rest: { scaleY: 1, skewX: 0 }, hover: { scaleY: 0.9, skewX: -3 } }}
+            transition={{ type: 'spring', stiffness: 260, damping: 18 }}
+          >
+            <path d="M6 36 Q6 30 12 30 H84 Q90 30 90 36 V72 Q90 78 84 78 H12 Q6 78 6 72 Z" fill={color} {...stroke} />
+            <path d="M8 34 H88 V50 H8 Z" fill="url(#hatchLight)" />
+            <path d="M7 56 H89 V76 H7 Z" fill="url(#hatch)" />
+          </motion.g>
+          <path d="M14 70 H40" stroke={INK} strokeWidth="1.5" opacity="0.35" strokeLinecap="round" />
+        </g>
       </svg>
       <span className="font-hand text-[17px] leading-[1.05] text-[#1F2430] text-center max-w-[110px] rounded-md bg-[#FFF6E6]/85 px-1.5 py-0.5">{label}</span>
     </motion.button>

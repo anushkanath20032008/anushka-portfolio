@@ -80,3 +80,22 @@
 }
 
 .scrollbar-none::-webkit-scrollbar { display: none; }
+
+/* Coloured-pencil shading for paper things (sticky notes), to match the pencil-drawn cutout */
+.pencil-shade {
+  background-image:
+    repeating-linear-gradient(-38deg, rgba(31, 36, 48, 0.13) 0 1.2px, transparent 1.2px 4.5px),
+    repeating-linear-gradient(52deg, rgba(255, 255, 255, 0.22) 0 1px, transparent 1px 6px);
+}
+
+/* Marker write-on: handwritten lines reveal left to right, as if being written on the board */
+@keyframes marker-write {
+  from { clip-path: inset(-10% 100% -20% 0); }
+  to { clip-path: inset(-10% 0 -20% 0); }
+}
+.marker-write {
+  animation: marker-write var(--write-dur, 1.1s) steps(var(--write-steps, 18), end) var(--write-delay, 0s) both;
+}
+@media (prefers-reduced-motion: reduce) {
+  .marker-write { animation: none; }
+}

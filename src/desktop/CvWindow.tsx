@@ -74,6 +74,7 @@ export const CvFileIcon: React.FC<{ size: number; tilt?: number; onOpen: () => v
   >
     <svg viewBox="0 0 96 84" width={size} height={(size * 84) / 96} aria-hidden="true" className="overflow-visible">
       <motion.g
+        filter="url(#pencil)"
         stroke="#1F2430"
         strokeWidth={2}
         strokeLinecap="round"
@@ -85,6 +86,7 @@ export const CvFileIcon: React.FC<{ size: number; tilt?: number; onOpen: () => v
         {/* sheet behind, slightly offset, so it reads as a stack of paper */}
         <path d="M30 10 H62 L74 22 V78 H30 Z" fill="#EFE6D4" transform="translate(5 3)" />
         <path d="M26 8 H58 L70 20 V76 H26 Z" fill="#FFFBF4" />
+        <path d="M27 50 H69 V75 H27 Z" fill="url(#hatch)" stroke="none" opacity="0.5" />
         <path d="M58 8 V20 H70" fill="#F6E3C8" />
         <path d="M33 30 H56 M33 38 H62 M33 46 H62 M33 54 H50" fill="none" opacity="0.55" />
         <rect x="33" y="60" width="22" height="10" rx="2" fill="#E8552F" strokeWidth={1.6} />

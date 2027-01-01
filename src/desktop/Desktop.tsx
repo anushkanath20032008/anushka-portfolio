@@ -7,7 +7,7 @@ import { useContent } from '../lib/content';
 import { FolderIcon } from './FolderIcon';
 import { Taskbar } from './Taskbar';
 import { LearningCurve } from './LearningCurve';
-import { PaperMe } from './PaperMe';
+import { PaperMe, catchAndOpen } from './PaperMe';
 import { BOOKING_URL } from '../lib/links';
 import { CvFileIcon } from './CvWindow';
 import { ThemedWallpaper } from './wallpaper';
@@ -62,7 +62,7 @@ const NowNotes: React.FC<{ className: string; note: string }> = ({ className, no
           key={n.id}
           to={`/now/${n.id}`}
           data-note
-          className={`block border border-[#1F2430]/40 p-3 text-[#1F2430] shadow-[3px_4px_0_rgba(31,36,48,0.25)] transition-transform hover:-translate-y-1 hover:rotate-0 ${note}`}
+          className={`pencil-shade block border border-[#1F2430]/40 p-3 text-[#1F2430] shadow-[3px_4px_0_rgba(31,36,48,0.25)] transition-transform hover:-translate-y-1 hover:rotate-0 ${note}`}
           style={{ background: NOTE_COLORS[i % NOTE_COLORS.length], transform: `rotate(${TILTS[(i + 3) % TILTS.length]}deg)` }}
         >
           <p className="font-mono text-[10px] uppercase tracking-wide text-[#1F2430]/60">{n.kind === 'building' ? 'building' : n.kind === 'role' ? 'new role' : 'now'}</p>
@@ -78,6 +78,8 @@ export const Desktop: React.FC<{ unlocked: boolean; onLock: () => void }> = ({ u
   const { content } = useContent();
   const nav = useNavigate();
   const root = useRef<HTMLDivElement>(null);
+  const lastIcon = useRef<HTMLElement | null>(null);
+  const open = (to: string) => catchAndOpen(lastIcon.current, () => nav(to));
   const reduced = usePrefersReducedMotion();
   const shortScreen = useMedia('(max-height: 760px)');
   const iconSize = shortScreen ? 58 : 76;
@@ -106,15 +108,15 @@ export const Desktop: React.FC<{ unlocked: boolean; onLock: () => void }> = ({ u
         style={{ gridTemplateRows: `repeat(auto-fill, ${iconSize + 46}px)`, gridAutoColumns: `${iconSize + 40}px` }}
       >
         {folders.map((f, i) => (
-          <div key={f.slug} data-icon>
+          <div key={f.slug} data-icon onClickCapture={(e) => { lastIcon.current = e.currentTarget; }}>
             <Magnet padding={40} magnetStrength={5} disabled={reduced}>
-              <FolderIcon iconKey={f.iconKey} label={f.label} tilt={TILTS[i % TILTS.length]} size={iconSize} onOpen={() => nav(`/f/${f.slug}`)} />
+              <FolderIcon iconKey={f.iconKey} label={f.label} tilt={TILTS[i % TILTS.length]} size={iconSize} onOpen={() => open(`/f/${f.slug}`)} />
             </Magnet>
           </div>
         ))}
-        <div data-icon>
+        <div data-icon onClickCapture={(e) => { lastIcon.current = e.currentTarget; }}>
           <Magnet padding={40} magnetStrength={5} disabled={reduced}>
-            <CvFileIcon size={iconSize} tilt={TILTS[folders.length % TILTS.length]} onOpen={() => nav('/cv')} />
+            <CvFileIcon size={iconSize} tilt={TILTS[folders.length % TILTS.length]} onOpen={() => open('/cv')} />
           </Magnet>
         </div>
       </div>
@@ -122,19 +124,19 @@ export const Desktop: React.FC<{ unlocked: boolean; onLock: () => void }> = ({ u
       {/* Right column: greeting card, then the "now" notes underneath so they never overlap */}
       <div className="absolute bottom-[4.5rem] right-6 top-8 z-10 hidden w-[min(440px,36vw)] flex-col gap-5 lg:flex xl:right-16">
         <section data-greet aria-label="Introduction" className="tape min-h-0 bg-[#FFF6E6]/90 p-5 text-[#1F2430] backdrop-blur-sm hand-box">
-          <p className="font-hand text-2xl text-[#E8552F]">hi, I'm ↓</p>
+          <p className="marker-write font-hand text-2xl text-[#E8552F]" style={{ ['--write-delay' as string]: '0.5s', ['--write-dur' as string]: '0.5s', ['--write-steps' as string]: 8 }}>hi, I'm ↓</p>
           <h1 className="font-display text-6xl leading-[0.9] tracking-tight [@media(min-height:800px)]:text-7xl">{content.profile.name}</h1>
-          <BlurText text={content.profile.headline} animateBy="words" delay={90} className="mt-3 font-hand text-3xl font-bold leading-tight" />
+          <p className="marker-write mt-3 font-hand text-3xl font-bold leading-tight" style={{ ['--write-delay' as string]: '1.1s', ['--write-dur' as string]: '1.6s', ['--write-steps' as string]: 28 }}>{content.profile.headline}</p>
           <p className="mt-2 text-sm text-[#1F2430]/75">{content.profile.positioning}</p>
           <LearningCurve row className="mt-3 hidden rounded-lg border-2 border-dashed border-[#1F2430]/40 bg-[#FFFBF4]/70 p-2 [@media(min-height:820px)]:flex" />
-          <div className="mt-4 flex gap-2">
-            <Link to="/skim" className="rounded-lg border-2 border-[#1F2430] bg-[#E8552F] px-3 py-1.5 text-sm font-semibold text-white paper-shadow">
+          <div className="mt-4 flex flex-wrap gap-2">
+            <Link to="/skim" className="whitespace-nowrap rounded-lg border-2 border-[#1F2430] bg-[#E8552F] px-3 py-1.5 text-sm font-semibold text-white paper-shadow">
               Skim in 10 seconds
             </Link>
-            <Link to="/f/work-experience" className="rounded-lg border-2 border-[#1F2430] bg-[#FFFBF4] px-3 py-1.5 text-sm font-semibold paper-shadow">
+            <Link to="/f/work-experience" className="whitespace-nowrap rounded-lg border-2 border-[#1F2430] bg-[#FFFBF4] px-3 py-1.5 text-sm font-semibold paper-shadow">
               Open experience
             </Link>
-            <a href={BOOKING_URL} target="_blank" rel="noopener noreferrer" className="rounded-lg border-2 border-[#1F2430] bg-[#CDE7DA] px-3 py-1.5 text-sm font-semibold paper-shadow">
+            <a href={BOOKING_URL} target="_blank" rel="noopener noreferrer" className="whitespace-nowrap rounded-lg border-2 border-[#1F2430] bg-[#CDE7DA] px-3 py-1.5 text-sm font-semibold paper-shadow">
               Book a 15-min chat
             </a>
           </div>

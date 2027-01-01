@@ -25,6 +25,22 @@ export const PaintDefs: React.FC = () => (
         <feDisplacementMap in="SourceGraphic" in2="n" scale="26" xChannelSelector="R" yChannelSelector="G" result="d" />
         <feGaussianBlur in="d" stdDeviation="5" />
       </filter>
+      {/* coloured pencil: breaks fills and lines into grainy strokes, with a slight hand wobble,
+          so the folders and icons match the pencil-shaded paper cutout */}
+      <filter id="pencil" x="-6%" y="-6%" width="112%" height="112%" colorInterpolationFilters="sRGB">
+        <feTurbulence type="fractalNoise" baseFrequency="0.045" numOctaves="2" seed="11" result="wob" />
+        <feDisplacementMap in="SourceGraphic" in2="wob" scale="2.2" xChannelSelector="R" yChannelSelector="G" result="w" />
+        <feTurbulence type="fractalNoise" baseFrequency="1.1 0.45" numOctaves="2" seed="5" result="tooth" />
+        <feColorMatrix in="tooth" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  -2.8 0 0 0 2.15" result="mask" />
+        <feComposite in="w" in2="mask" operator="in" />
+      </filter>
+      {/* diagonal pencil hatching laid over flat colour */}
+      <pattern id="hatch" width="4" height="4" patternUnits="userSpaceOnUse" patternTransform="rotate(-38)">
+        <line x1="0" y1="0" x2="0" y2="4" stroke="#1F2430" strokeWidth="1.2" opacity="0.42" />
+      </pattern>
+      <pattern id="hatchLight" width="4" height="4" patternUnits="userSpaceOnUse" patternTransform="rotate(52)">
+        <line x1="0" y1="0" x2="0" y2="4" stroke="#FFFFFF" strokeWidth="0.9" opacity="0.35" />
+      </pattern>
       {/* cold-press paper grain */}
       <filter id="grain" x="0" y="0" width="100%" height="100%">
         <feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="2" stitchTiles="stitch" />
